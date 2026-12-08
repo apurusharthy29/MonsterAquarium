@@ -26,8 +26,8 @@ public class Droid {
     public Droid(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =1;
-        dy =0;
+        dx =4;
+        dy =4;
         width = 60;
         height = 60;
         isAlive = true;
@@ -38,7 +38,23 @@ public class Droid {
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        bounce();
  
+    }
+
+    public void bounce() {
+        if (xpos > 950) {
+            dx = -dx;
+        }
+        if (xpos < 0) {
+            dx = -dx;
+        }
+        if (ypos > 650) {
+            dy = -dy;
+        }
+        if (ypos < 0) {
+            dy = -dy;
+        }
     }
 }
 

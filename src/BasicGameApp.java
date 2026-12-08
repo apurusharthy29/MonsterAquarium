@@ -40,11 +40,14 @@ public class BasicGameApp implements Runnable {
 	public BufferStrategy bufferStrategy;
 	public Image TatooinePic;
 	public Image B1DroidPic;
+	public Image MaulPic;
+	public Image WattoPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	public Droid B1Droid;
-
+	public Maul Maul1;
+	public Watto Watto1;
 
    // Main method definition
    // This is the code that runs first and automatically
@@ -66,7 +69,11 @@ public class BasicGameApp implements Runnable {
       //create (construct) the objects needed for the game and load up 
 		TatooinePic = Toolkit.getDefaultToolkit().getImage("TatooineBG.jpg");
 		B1DroidPic = Toolkit.getDefaultToolkit().getImage("B1Droid.png");//load the picture
-		B1Droid = new Droid(10,100);
+		MaulPic = Toolkit.getDefaultToolkit().getImage("DarthMaul.png");
+		WattoPic = Toolkit.getDefaultToolkit().getImage("Watto.png");
+		B1Droid = new Droid(10,600);
+		Maul1 = new Maul(10,300);
+		Watto1 = new Watto(10,50);
 
 
 	}// BasicGameApp()
@@ -95,6 +102,8 @@ public class BasicGameApp implements Runnable {
 	{
       //calls the move( ) code in the objects
 		B1Droid.move();
+		Maul1.move();
+		Watto1.move();
 
 	}
 	
@@ -147,6 +156,8 @@ public class BasicGameApp implements Runnable {
       //draw the image of the astronaut
 		g.drawImage(TatooinePic, 0, 0, WIDTH, HEIGHT, null);
 		g.drawImage(B1DroidPic, B1Droid.xpos, B1Droid.ypos, B1Droid.width, B1Droid.height, null);
+		g.drawImage(MaulPic, Maul1.xpos, Maul1.ypos, Maul1.width, Maul1.height, null);
+		g.drawImage(WattoPic, Watto1.xpos, Watto1.ypos, Watto1.width, Watto1.height, null);
 
 		g.dispose();
 
