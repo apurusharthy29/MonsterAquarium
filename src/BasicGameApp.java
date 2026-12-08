@@ -43,7 +43,7 @@ public class BasicGameApp implements Runnable {
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Astronaut astro;
+	public Droid B1Droid;
 
 
    // Main method definition
@@ -64,8 +64,9 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		TatooinePic = Toolkit.getDefaultToolkit().getImage("TatooineBG.jpg"); //load the picture
-		astro = new Astronaut(10,100);
+		TatooinePic = Toolkit.getDefaultToolkit().getImage("TatooineBG.jpg");
+		B1DroidPic = Toolkit.getDefaultToolkit().getImage("B1Droid.png");//load the picture
+		B1Droid = new Droid(10,100);
 
 
 	}// BasicGameApp()
@@ -93,7 +94,7 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		astro.move();
+		B1Droid.move();
 
 	}
 	
@@ -145,6 +146,7 @@ public class BasicGameApp implements Runnable {
 
       //draw the image of the astronaut
 		g.drawImage(TatooinePic, 0, 0, WIDTH, HEIGHT, null);
+		g.drawImage(B1DroidPic, B1Droid.xpos, B1Droid.ypos, B1Droid.width, B1Droid.height, null);
 
 		g.dispose();
 

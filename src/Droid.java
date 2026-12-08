@@ -1,9 +1,7 @@
-import java.awt.*;
-
 /**
  * Created by chales on 11/6/2017.
  */
-public class Astronaut {
+public class Droid {
 
     //VARIABLE DECLARATION SECTION
     //Here's where you state which variables you are going to use.
@@ -25,7 +23,7 @@ public class Astronaut {
 
     //This is a SECOND constructor that takes 3 parameters.  This allows us to specify the hero's name and position when we build it.
     // if you put in a String, an int and an int the program will use this constructor instead of the one above.
-    public Astronaut(int pXpos, int pYpos) {
+    public Droid(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
         dx =1;
