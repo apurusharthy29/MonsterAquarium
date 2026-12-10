@@ -43,6 +43,7 @@ public class Maul {
         wrapAround();
         xpos = xpos + dx;
         ypos = ypos + dy;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     }
     public void wrapAround(){

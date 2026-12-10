@@ -23,6 +23,10 @@ import javax.swing.JPanel;
 // Class Definition Section
 
 public class BasicGameApp implements Runnable {
+	public int randDY;
+	public int randDx;
+	public int randXpos;
+	public int randYpos;
 
    //Variable Definition Section
    //Declare the variables used in the program 
@@ -62,7 +66,12 @@ public class BasicGameApp implements Runnable {
    // This section is the setup portion of the program
    // Initialize your variables and construct your program objects here.
 	public BasicGameApp() {
-      
+
+		randDY = (int) (Math.random() * 10) +1;
+		randDx = (int) (Math.random() * 10) +1;
+		randXpos = (int) (Math.random() * 10) +1;
+		randYpos = (int) (Math.random() * 700) +1;
+
       setUpGraphics();
        
       //variable and objects
@@ -71,9 +80,19 @@ public class BasicGameApp implements Runnable {
 		B1DroidPic = Toolkit.getDefaultToolkit().getImage("B1Droid.png");//load the picture
 		MaulPic = Toolkit.getDefaultToolkit().getImage("DarthMaul.png");
 		WattoPic = Toolkit.getDefaultToolkit().getImage("Watto.png");
-		B1Droid = new Droid(10,600);
-		Maul1 = new Maul(10,300);
-		Watto1 = new Watto(10,50);
+		B1Droid = new Droid(randXpos,randYpos);
+		Maul1 = new Maul(randDx,randYpos);
+		Watto1 = new Watto(randXpos,randYpos);
+
+
+		B1Droid.dy = randDY;
+		Maul1.dy = randDY;
+		Watto1.dy = randDY;
+
+		B1Droid.dx = randDx;
+		Maul1.dx = randDx;
+		Watto1.dx = randDx;
+
 
 
 	}// BasicGameApp()
@@ -109,8 +128,8 @@ public class BasicGameApp implements Runnable {
 	}
 
 	public void crashing (){
-		if(Watto1.hitbox.intersects(Maul1.hitbox) && Watto1.isCrashing==false && Maul1.isAlive == true){
-			Watto1.isAlive = false;
+		if(Watto1.hitbox.intersects(B1Droid.hitbox) && Watto1.isCrashing==false && B1Droid.isAlive == true){
+			B1Droid.isAlive = false;
 		}
 		if(!Watto1.hitbox.intersects(Maul1.hitbox)) { //are astro and astro2 not touching
 			Watto1.isCrashing = false;
@@ -165,7 +184,9 @@ public class BasicGameApp implements Runnable {
 
       //draw the image of the astronaut
 		g.drawImage(TatooinePic, 0, 0, WIDTH, HEIGHT, null);
+		if(B1Droid.isAlive == true){
 		g.drawImage(B1DroidPic, B1Droid.xpos, B1Droid.ypos, B1Droid.width, B1Droid.height, null);
+		}
 		g.drawImage(MaulPic, Maul1.xpos, Maul1.ypos, Maul1.width, Maul1.height, null);
 		g.drawImage(WattoPic, Watto1.xpos, Watto1.ypos, Watto1.width, Watto1.height, null);
 		g.drawRect(Watto1.hitbox.x, Watto1.hitbox.y, Watto1.hitbox.width, Watto1.hitbox.height);

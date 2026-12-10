@@ -45,6 +45,7 @@ public class Droid {
         xpos = xpos + dx;
         ypos = ypos + dy;
         bounce();
+        hitbox = new Rectangle(xpos, ypos, width, height);
  
     }
 
