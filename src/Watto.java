@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class Watto {
 
     //VARIABLE DECLARATION SECTION
@@ -9,7 +11,9 @@ public class Watto {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;//a boolean to denote if the hero is alive or dead.
+    public Rectangle hitbox;
+    public boolean isCrashing;
 
 
     // METHOD DEFINITION SECTION
@@ -27,7 +31,9 @@ public class Watto {
         dy =4;
         width = 60;
         height = 60;
+        hitbox = new Rectangle(xpos, ypos, width, height);
         isAlive = true;
+        isCrashing = false;
 
     } // constructor
 
@@ -35,6 +41,21 @@ public class Watto {
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        bounce();
+    }
 
+    public void bounce() {
+        if (xpos > 950) {
+            dx = -dx;
+        }
+        if (xpos < 0) {
+            dx = -dx;
+        }
+        if (ypos > 650) {
+            dy = -dy;
+        }
+        if (ypos < 0) {
+            dy = -dy;
+        }
     }
 }

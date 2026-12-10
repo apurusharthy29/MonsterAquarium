@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class Maul {
 
     //VARIABLE DECLARATION SECTION
@@ -9,7 +11,9 @@ public class Maul {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;//a boolean to denote if the hero is alive or dead.
+    public Rectangle hitbox;
+    public boolean isCrashing;
 
 
     // METHOD DEFINITION SECTION
@@ -28,6 +32,9 @@ public class Maul {
         width = 60;
         height = 60;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
+
 
     } // constructor
 

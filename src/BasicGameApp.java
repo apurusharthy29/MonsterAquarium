@@ -104,9 +104,19 @@ public class BasicGameApp implements Runnable {
 		B1Droid.move();
 		Maul1.move();
 		Watto1.move();
+		crashing();
 
 	}
-	
+
+	public void crashing (){
+		if(Watto1.hitbox.intersects(Maul1.hitbox) && Watto1.isCrashing==false && Maul1.isAlive == true){
+			Watto1.isAlive = false;
+		}
+		if(!Watto1.hitbox.intersects(Maul1.hitbox)) { //are astro and astro2 not touching
+			Watto1.isCrashing = false;
+		}
+	}
+
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
    		//sleep
@@ -158,6 +168,9 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(B1DroidPic, B1Droid.xpos, B1Droid.ypos, B1Droid.width, B1Droid.height, null);
 		g.drawImage(MaulPic, Maul1.xpos, Maul1.ypos, Maul1.width, Maul1.height, null);
 		g.drawImage(WattoPic, Watto1.xpos, Watto1.ypos, Watto1.width, Watto1.height, null);
+		g.drawRect(Watto1.hitbox.x, Watto1.hitbox.y, Watto1.hitbox.width, Watto1.hitbox.height);
+		g.drawRect(Maul1.hitbox.x, Maul1.hitbox.y, Maul1.hitbox.width, Maul1.hitbox.height);
+		g.drawRect(B1Droid.hitbox.x, B1Droid.hitbox.y, B1Droid.hitbox.width, B1Droid.hitbox.height);
 
 		g.dispose();
 
