@@ -23,8 +23,6 @@ import javax.swing.JPanel;
 // Class Definition Section
 
 public class BasicGameApp implements Runnable {
-	public int randDY;
-	public int randDx;
 	public int randXpos;
 	public int randYpos;
 
@@ -67,9 +65,8 @@ public class BasicGameApp implements Runnable {
    // Initialize your variables and construct your program objects here.
 	public BasicGameApp() {
 
-		randDY = (int) (Math.random() * 10) +1;
-		randDx = (int) (Math.random() * 10) +1;
-		randXpos = (int) (Math.random() * 10) +1;
+
+		randXpos = (int) (Math.random() * 900) +1;
 		randYpos = (int) (Math.random() * 700) +1;
 
       setUpGraphics();
@@ -81,17 +78,10 @@ public class BasicGameApp implements Runnable {
 		MaulPic = Toolkit.getDefaultToolkit().getImage("DarthMaul.png");
 		WattoPic = Toolkit.getDefaultToolkit().getImage("Watto.png");
 		B1Droid = new Droid(randXpos,randYpos);
-		Maul1 = new Maul(randDx,randYpos);
+		Maul1 = new Maul(randXpos,randYpos);
 		Watto1 = new Watto(randXpos,randYpos);
 
 
-		B1Droid.dy = randDY;
-		Maul1.dy = randDY;
-		Watto1.dy = randDY;
-
-		B1Droid.dx = randDx;
-		Maul1.dx = randDx;
-		Watto1.dx = randDx;
 
 
 
