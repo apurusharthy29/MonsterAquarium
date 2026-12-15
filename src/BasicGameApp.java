@@ -66,8 +66,6 @@ public class BasicGameApp implements Runnable {
 	public BasicGameApp() {
 
 
-		randXpos = (int) (Math.random() * 900) +1;
-		randYpos = (int) (Math.random() * 700) +1;
 
       setUpGraphics();
        
@@ -77,8 +75,14 @@ public class BasicGameApp implements Runnable {
 		B1DroidPic = Toolkit.getDefaultToolkit().getImage("B1Droid.png");//load the picture
 		MaulPic = Toolkit.getDefaultToolkit().getImage("DarthMaul.png");
 		WattoPic = Toolkit.getDefaultToolkit().getImage("Watto.png");
+		randXpos = (int) (Math.random() * 900) +1;
+		randYpos = (int) (Math.random() * 700) +1;
 		B1Droid = new Droid(randXpos,randYpos);
+		randXpos = (int) (Math.random() * 900) +1;
+		randYpos = (int) (Math.random() * 700) +1;
 		Maul1 = new Maul(randXpos,randYpos);
+		randXpos = (int) (Math.random() * 900) +1;
+		randYpos = (int) (Math.random() * 700) +1;
 		Watto1 = new Watto(randXpos,randYpos);
 
 
@@ -107,23 +111,25 @@ public class BasicGameApp implements Runnable {
 	}
 
 
-	public void moveThings()
-	{
-      //calls the move( ) code in the objects
+	public void moveThings() {
+		//calls the move( ) code in the objects
 		B1Droid.move();
 		Maul1.move();
 		Watto1.move();
 		crashing();
 
-	}
 
+	}
 	public void crashing (){
 		if(Watto1.hitbox.intersects(B1Droid.hitbox) && Watto1.isCrashing==false && B1Droid.isAlive == true){
 			B1Droid.isAlive = false;
 		}
-		if(!Watto1.hitbox.intersects(Maul1.hitbox)) { //are astro and astro2 not touching
-			Watto1.isCrashing = false;
+
+		if(Watto1.hitbox.intersects(Maul1.hitbox) && Watto1.isCrashing==false && Maul1.isAlive==true){
+		Maul1.height = Maul1.height+5;
+		Maul1.isCrashing = true;
 		}
+
 	}
 
    //Pauses or sleeps the computer for the amount specified in milliseconds
