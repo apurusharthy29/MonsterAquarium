@@ -47,11 +47,12 @@ public class Maul {
 
     }
     public void wrapAround(){
-        if(xpos >= 980){
-            xpos = 0;
+        if (xpos >= 980){
+            xpos = 10;
         }
-        if(ypos >= 680){
-            ypos = 0;
+
+        if (ypos >= 680){
+            ypos = 10;
         }
         }
 

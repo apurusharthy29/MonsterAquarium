@@ -126,8 +126,10 @@ public class BasicGameApp implements Runnable {
 		}
 
 		if(Watto1.hitbox.intersects(Maul1.hitbox) && Watto1.isCrashing==false && Maul1.isAlive==true){
-		Maul1.height = Maul1.height+5;
-		Maul1.isCrashing = true;
+			Watto1.dx = -Watto1.dx;
+			Watto1.dy = -Watto1.dy;
+			Maul1.dx = -Maul1.dx;
+			Maul1.dy = -Maul1.dy;
 		}
 
 	}
