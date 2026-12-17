@@ -13,7 +13,7 @@ public class Watto {
     public int height;
     public boolean isAlive;//a boolean to denote if the hero is alive or dead.
     public Rectangle hitbox;
-    public boolean isCrashing;
+    public boolean isCrashing; //if hitboxes are  intersecting or not
 
 
     // METHOD DEFINITION SECTION
@@ -58,5 +58,5 @@ public class Watto {
         if (ypos < 0) {
             dy = -dy;
         }
-    }
+    }// make watto bounce off the sides of the screens
 }

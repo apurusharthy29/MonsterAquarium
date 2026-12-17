@@ -23,8 +23,8 @@ import javax.swing.JPanel;
 // Class Definition Section
 
 public class BasicGameApp implements Runnable {
-	public int randXpos;
-	public int randYpos;
+	public int randXpos; //vary the spawn X location of characters
+	public int randYpos; //vary the spawn Y location of character
 
    //Variable Definition Section
    //Declare the variables used in the program 
@@ -40,16 +40,16 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
-	public Image TatooinePic;
-	public Image B1DroidPic;
-	public Image MaulPic;
-	public Image WattoPic;
+	public Image TatooinePic; //background
+	public Image B1DroidPic;//character pic 1
+	public Image MaulPic;//char pic 2
+	public Image WattoPic;//char pic 3
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	public Droid B1Droid;
-	public Maul Maul1;
-	public Watto Watto1;
+	public Droid B1Droid; //character 1
+	public Maul Maul1; //char 2
+	public Watto Watto1; //char 3
 
    // Main method definition
    // This is the code that runs first and automatically
@@ -113,26 +113,30 @@ public class BasicGameApp implements Runnable {
 
 	public void moveThings() {
 		//calls the move( ) code in the objects
-		B1Droid.move();
-		Maul1.move();
-		Watto1.move();
-		crashing();
-
+		B1Droid.move(); //in droid class
+		Maul1.move(); //in maul class
+		Watto1.move();//in watto class
+		crashing();//interactions in motion
 
 	}
+
 	public void crashing (){
 		if(Watto1.hitbox.intersects(B1Droid.hitbox) && Watto1.isCrashing==false && B1Droid.isAlive == true){
 			B1Droid.isAlive = false;
-		}
+		}//droid dies
 
 		if(Watto1.hitbox.intersects(Maul1.hitbox) && Watto1.isCrashing==false && Maul1.isAlive==true){
 			Watto1.dx = -Watto1.dx;
 			Watto1.dy = -Watto1.dy;
 			Maul1.dx = -Maul1.dx;
 			Maul1.dy = -Maul1.dy;
-		}
+		}//watto and maul bounce off eachother
 
-	}
+		if(Maul1.hitbox.intersects(B1Droid.hitbox) && B1Droid.isAlive == false){
+			B1Droid.isAlive = true;
+		}//Droid is ressurected
+
+	}//three interactions
 
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){

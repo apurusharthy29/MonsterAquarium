@@ -54,6 +54,14 @@ public class Maul {
         if (ypos >= 680){
             ypos = 10;
         }
+
+        if (xpos <= 8){
+            xpos = 978;
         }
+
+        if (ypos <= 8){
+            ypos = 678;
+        }
+        }//make darth maul wrap around the screen everytime he gets to the edge
 
     }

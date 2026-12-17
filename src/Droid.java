@@ -61,7 +61,7 @@ public class Droid {
         }
         if (ypos < 0) {
             dy = -dy;
-        }
+        } //make droid bounce of the screens
     }
 }
 
